@@ -13,11 +13,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     UV_HTTP_TIMEOUT=60 \
     HF_XET_HIGH_PERFORMANCE=1
 
-# Tools the setup and the render workers use, and an SSH server: GPU hosts such as lium.io
+# Tools the setup and the render workers use (the setup's small scripts run on the system python3), and an SSH server: GPU hosts such as lium.io
 # start it from the template's start command, with the renter's key.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      tmux git git-lfs ffmpeg curl ca-certificates openssh-server build-essential \
+      tmux git git-lfs ffmpeg curl ca-certificates openssh-server build-essential python3 \
       libgl1 libglib2.0-0 \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /run/sshd /root/.ssh \
