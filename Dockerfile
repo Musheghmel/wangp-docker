@@ -36,13 +36,15 @@ WORKDIR /opt/WanGP
 
 # The same stack the studio installs by hand: Python 3.11.14, PyTorch 2.10 for CUDA 13.0,
 # WanGP's requirements and Triton 3.6. The environment is called env_uv, as WanGP expects.
+# huggingface_hub stays at the version WanGP's requirements pick: WanGP patches its download
+# functions, and a newer one breaks them ("_xet_get() got an unexpected keyword argument 'tqdm_class'").
 RUN uv python install 3.11.14 \
  && uv venv --python 3.11.14 env_uv \
  && uv pip install --python env_uv/bin/python \
       torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 \
       --index-url https://download.pytorch.org/whl/cu130 \
  && uv pip install --python env_uv/bin/python -r requirements.txt \
- && uv pip install --python env_uv/bin/python -U "triton>=3.6,<3.7" "huggingface_hub[hf_xet]" \
+ && uv pip install --python env_uv/bin/python -U "triton>=3.6,<3.7" \
  && env_uv/bin/python -c "import torch, triton; print('torch', torch.__version__, 'cuda', torch.version.cuda, 'triton', triton.__version__)" \
  && echo "$WANGP_REF" > /opt/WanGP/.wangp_ref \
  && touch env_uv/.wangp_install_ok
